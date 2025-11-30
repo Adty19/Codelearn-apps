@@ -1,0 +1,123 @@
+// Courses Data for Courses Section
+export const coursesData = [
+    {
+        id: 1,
+        title: "Complete UI/UX Design Masterclass for Beginners",
+        instructor: "Sarah Wilson",
+        instructorImage:
+            "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d",
+        image: "https://images.unsplash.com/photo-1581291518857-4e27b48ff24e",
+        category: "ui-ux",
+        categoryLabel: "Design",
+        rating: 4.9,
+        price: "Rp 299K",
+    },
+    {
+        id: 1,
+        title: "Complete UI/UX Design Masterclass for Beginners",
+        instructor: "Sarah Wilson",
+        instructorImage:
+            "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d",
+        image: "https://images.unsplash.com/photo-1581291518857-4e27b48ff24e",
+        category: "ui-ux",
+        categoryLabel: "Design",
+        rating: 4.9,
+        price: "Rp 299K",
+    },
+    {
+        id: 2,
+        title: "Full Stack Web Development Bootcamp 2024",
+        instructor: "John Davis",
+        instructorImage:
+            "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e",
+        image: "https://images.unsplash.com/photo-1555066931-4365d14bab8c",
+        category: "web-development",
+        categoryLabel: "Development",
+        rating: 4.8,
+        price: "Rp 499K",
+    },
+    {
+        id: 3,
+        title: "Digital Marketing Strategy & Implementation",
+        instructor: "Emily Chen",
+        instructorImage:
+            "https://images.unsplash.com/photo-1494790108755-2616b612b786",
+        image: "https://images.unsplash.com/photo-1664575602554-2087b04935a5",
+        category: "business",
+        categoryLabel: "Business",
+        rating: 4.7,
+        price: "Rp 399K",
+    },
+    {
+        id: 4,
+        title: "Advanced Graphic Design & Branding Course",
+        instructor: "Maria Garcia",
+        instructorImage:
+            "https://images.unsplash.com/photo-1438761681033-6461ffad8d80",
+        image: "https://images.unsplash.com/photo-1609921212029-bb5a28e60960",
+        category: "ui-ux",
+        categoryLabel: "Design",
+        rating: 4.9,
+        price: "Rp 349K",
+    },
+    {
+        id: 5,
+        title: "JavaScript Fundamentals for Beginners",
+        instructor: "Mike Johnson",
+        instructorImage:
+            "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d",
+        image: "https://images.unsplash.com/photo-1627398242454-45a1465c2479",
+        category: "web-development",
+        categoryLabel: "Development",
+        rating: 4.6,
+        price: "Rp 259K",
+    },
+    {
+        id: 6,
+        title: "Smart Study Techniques & Time Management",
+        instructor: "Dr. Lisa Wang",
+        instructorImage:
+            "https://images.unsplash.com/photo-1494790108755-2616b612b786",
+        image: "https://images.unsplash.com/photo-1434030216411-0b793f4b4173",
+        category: "study-skills",
+        categoryLabel: "Education",
+        rating: 4.8,
+        price: "Rp 199K",
+    },
+    {
+        id: 7,
+        title: "Digital Literacy & Computer Basics",
+        instructor: "Robert Kim",
+        instructorImage:
+            "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e",
+        image: "https://images.unsplash.com/photo-1484807352052-23338990c6c6",
+        category: "digital-basics",
+        categoryLabel: "Technology",
+        rating: 4.5,
+        price: "Rp 179K",
+    },
+    {
+        id: 8,
+        title: "Business Strategy & Leadership Skills",
+        instructor: "Amanda Foster",
+        instructorImage:
+            "https://images.unsplash.com/photo-1438761681033-6461ffad8d80",
+        image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d",
+        category: "business",
+        categoryLabel: "Business",
+        rating: 4.7,
+        price: "Rp 449K",
+    },
+    {
+        id: 9,
+        title: "Mobile App Development with React Native",
+        instructor: "Alex Chen",
+        instructorImage:
+            "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d",
+        image: "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c",
+        category: "web-development",
+        categoryLabel: "Development",
+        rating: 4.8,
+        price: "Rp 549K",
+    },
+];
