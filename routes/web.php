@@ -79,6 +79,9 @@ Route::middleware(['auth:sanctum', 'verified', 'role:Super-Admin'])
     Route::delete('users/delete/{id}', [UsersController::class, 'delete'])->name('users.delete');
     Route::get('users/edit/{id}', [UsersController::class, 'edit'])->name('users.edit');
     Route::post('users/update/{id}', [UsersController::class, 'update'])->name('users.update');
+
+    // Stats API endpoint
+    Route::get('/stats', [SuperAdminDashboard::class, 'getStats'])->name('stats');
 });
 
 // Route untuk Role Management

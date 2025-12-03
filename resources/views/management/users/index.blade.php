@@ -727,13 +727,13 @@
                   <h5 class="text-lg font-medium">Sessions</h5>
                 </div>
                 <div>
-                  <div class="text-base-content text-xl font-semibold">17,356</div>
+                  <div id="sessions-count" class="text-base-content text-xl font-semibold">Loading...</div>
                   <div class="flex items-center gap-2 text-sm font-semibold">
-                    <span class="text-success inline-flex items-center gap-1">
+                    <span id="sessions-growth" class="text-success inline-flex items-center gap-1">
                       <span class="icon-[tabler--arrow-up] size-4"></span>
-                      25.6%
+                      Loading...
                     </span>
-                    <span class="text-base-content/50 font-medium">EPC: 308.20</span>
+                    <span class="text-base-content/50 font-medium">EPC: <span id="sessions-epc">Loading...</span></span>
                   </div>
                 </div>
               </div>
@@ -748,13 +748,13 @@
                   <h5 class="text-lg font-medium">Premium Users</h5>
                 </div>
                 <div>
-                  <div class="text-base-content text-xl font-semibold">2,784</div>
+                  <div id="premium-users-count" class="text-base-content text-xl font-semibold">Loading...</div>
                   <div class="flex items-center gap-2 text-sm font-semibold">
-                    <span class="text-error inline-flex items-center gap-1">
+                    <span id="premium-users-growth" class="text-error inline-flex items-center gap-1">
                       <span class="icon-[tabler--arrow-down] size-4"></span>
-                      25.6%
+                      Loading...
                     </span>
-                    <span class="text-base-content/50 font-medium">Related Value: 77,359</span>
+                    <span class="text-base-content/50 font-medium">Related Value: <span id="premium-users-value">Loading...</span></span>
                   </div>
                 </div>
               </div>
@@ -771,13 +771,13 @@
                   <h5 class="text-lg font-medium">Active Users</h5>
                 </div>
                 <div>
-                  <div class="text-base-content text-xl font-semibold">$1,658</div>
+                  <div id="active-users-count" class="text-base-content text-xl font-semibold">Loading...</div>
                   <div class="flex items-center gap-2 text-sm font-semibold">
-                    <span class="text-success inline-flex items-center gap-1">
+                    <span id="active-users-growth" class="text-success inline-flex items-center gap-1">
                       <span class="icon-[tabler--arrow-up] size-4"></span>
-                      25.6%
+                      Loading...
                     </span>
-                    <span class="text-base-content/50 font-medium">Related Value: 77,359</span>
+                    <span class="text-base-content/50 font-medium">Related Value: <span id="active-users-value">Loading...</span></span>
                   </div>
                 </div>
               </div>
@@ -792,13 +792,13 @@
                   <h5 class="text-lg font-medium">Pending Users</h5>
                 </div>
                 <div>
-                  <div class="text-base-content text-xl font-semibold">$8,759</div>
+                  <div id="pending-users-count" class="text-base-content text-xl font-semibold">Loading...</div>
                   <div class="flex items-center gap-2 text-sm font-semibold">
-                    <span class="text-success inline-flex items-center gap-1">
+                    <span id="pending-users-growth" class="text-success inline-flex items-center gap-1">
                       <span class="icon-[tabler--arrow-up] size-4"></span>
-                      25.6%
+                      Loading...
                     </span>
-                    <span class="text-base-content/50 font-medium">Related Value: 13.85</span>
+                    <span class="text-base-content/50 font-medium">Related Value: <span id="pending-users-value">Loading...</span></span>
                   </div>
                 </div>
               </div>
@@ -810,47 +810,46 @@
             <header class="um-page-header">
               <h1 class="um-page-title">Search Filters</h1>
             </header>
-
             <section class="um-filters-section">
               <div class="um-filters-grid">
                 <!-- Role Filter -->
                 <div class="um-filter-select-wrapper">
-                    <select id="umRoleFilter" class="um-filter-select">
-                        <option value="All Role">All Role</option>
-                        <option value="Super-Admin">Super Admin</option>
-                        <option value="Teacher">Teacher</option>
-                        <option value="Teacher-Assistant">Teacher Assistant</option>
-                        <option value="Student">Student</option>
-                    </select>
-                    <svg class="um-filter-select-arrow" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
-                    </svg>
+                  <select id="umRoleFilter" class="um-filter-select">
+                    <option value="All Role">All Role</option>
+                    <option value="Super-Admin">Super Admin</option>
+                    <option value="Teacher">Teacher</option>
+                    <option value="Teacher-Assistant">Teacher Assistant</option>
+                    <option value="Student">Student</option>
+                  </select>
+                  <svg class="um-filter-select-arrow" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                  </svg>
                 </div>
 
                 <!-- Plan Filter -->
                 <div class="um-filter-select-wrapper">
-                    <select id="umPlanFilter" class="um-filter-select">
-                        <option value="All Plan">All Plan</option>
-                        <option value="Free">Free</option>
-                        <option value="Premium">Premium</option>
-                        <option value="Super-Premium">Super Premium</option>
-                    </select>
-                    <svg class="um-filter-select-arrow" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
-                    </svg>
+                  <select id="umPlanFilter" class="um-filter-select">
+                    <option value="All Plan">All Plan</option>
+                    <option value="Free">Free</option>
+                    <option value="Premium">Premium</option>
+                    <option value="Super-Premium">Super Premium</option>
+                  </select>
+                  <svg class="um-filter-select-arrow" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                  </svg>
                 </div>
 
                 <!-- Status Filter -->
                 <div class="um-filter-select-wrapper">
-                    <select id="umStatusFilter" class="um-filter-select">
-                        <option value="All Status">All Status</option>
-                        <option value="Active">Active</option>
-                        <option value="Pending">Pending</option>
-                        <option value="Inactive">Inactive</option>
-                    </select>
-                    <svg class="um-filter-select-arrow" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
-                    </svg>
+                  <select id="umStatusFilter" class="um-filter-select">
+                    <option value="All Status">All Status</option>
+                    <option value="Active">Active</option>
+                    <option value="Pending">Pending</option>
+                    <option value="Inactive">Inactive</option>
+                  </select>
+                  <svg class="um-filter-select-arrow" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                  </svg>
                 </div>
               </div>
             </section>
@@ -929,7 +928,7 @@
 
                 <!-- Export Button with Dropdown -->
                 <div class="um-custom-dropdown">
-                  <button id="umExportButton" class="um-export-button">
+                  <button id="umExportButton" class="um-export-button" onclick="umToggleExportDropdown()">
                     <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path
                         stroke-linecap="round"
@@ -949,7 +948,7 @@
                     </svg>
                   </button>
                   <div id="umExportDropdown" class="um-dropdown-menu">
-                    <div class="um-dropdown-item" onclick="umExportData('print')">
+                    <div class="um-dropdown-item" data-export-type="print">
                       <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path
                           stroke-linecap="round"
@@ -960,7 +959,7 @@
                       </svg>
                       <span>Print</span>
                     </div>
-                    <div class="um-dropdown-item" onclick="umExportData('csv')">
+                    <div class="um-dropdown-item" data-export-type="csv">
                       <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path
                           stroke-linecap="round"
@@ -971,7 +970,7 @@
                       </svg>
                       <span>CSV</span>
                     </div>
-                    <div class="um-dropdown-item" onclick="umExportData('excel')">
+                    <div class="um-dropdown-item" data-export-type="excel">
                       <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path
                           stroke-linecap="round"
@@ -982,7 +981,7 @@
                       </svg>
                       <span>Excel</span>
                     </div>
-                    <div class="um-dropdown-item" onclick="umExportData('pdf')">
+                    <div class="um-dropdown-item" data-export-type="pdf">
                       <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path
                           stroke-linecap="round"
@@ -993,7 +992,7 @@
                       </svg>
                       <span>PDF</span>
                     </div>
-                    <div class="um-dropdown-item" onclick="umExportData('copy')">
+                    <div class="um-dropdown-item" data-export-type="copy">
                       <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path
                           stroke-linecap="round"
@@ -1143,7 +1142,7 @@
                 <div class="um-users-modal-icon">
                   <i class="fas fa-user-edit"></i>
                 </div>
-                <h2 class="um-users-modal-title">Edit User</h2>
+                <h2 class="um-users-modal-title">Update User</h2>
                 <button class="um-users-modal-close" id="um-users-close-edit-modal">
                   <i class="fas fa-times"></i>
                 </button>
@@ -1164,7 +1163,7 @@
                   <input type="email" id="um-users-edit-email" name="email" class="um-users-form-input" placeholder="ex@email.com" required>
                 </div>
                       
-                <div class="um-users-form-group">
+                <div class="um-users-form-group um-users-full-width">
                   <label for="um-users-edit-password" class="um-users-form-label">Password (Leave blank to keep current)</label>
                   <div class="um-users-password-container">
                     <input type="password" id="um-users-edit-password" name="password" class="um-users-form-input" placeholder="Enter new password">
@@ -1173,7 +1172,31 @@
                     </button>
                   </div>
                 </div>
-                      
+                
+                <div class="um-users-form-group">
+                  <label for="um-users-edit-plan" class="um-users-form-label">Plan</label>
+                  <div class="um-users-select-container">
+                    <select id="um-users-edit-plan" name="plan" class="um-users-form-select" required>
+                      <option value="" disabled selected>Select a User Plan</option>
+                      <option value="Free">Free</option>
+                      <option value="Premium">Premium</option>
+                      <option value="Super-Premium">Super Premium</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="um-users-form-group">
+                  <label for="um-users-edit-status" class="um-users-form-label">Status</label>
+                  <div class="um-users-select-container">
+                    <select id="um-users-edit-status" name="status" class="um-users-form-select" required>
+                      <option value="" disabled selected>Select a User Status</option>
+                      <option value="Active">Active</option>
+                      <option value="Pending">Pending</option>
+                      <option value="Inactive">Inactive</option>
+                    </select>
+                  </div>
+                </div>
+
                 <div class="um-users-form-group um-users-full-width">
                   <label class="um-users-form-label">Avatar (Optional)</label>
                   <div class="um-users-avatar-preview" id="um-users-edit-avatar-preview">
@@ -1224,6 +1247,10 @@
     <script src="{{ asset('dist/js/main.js') }}"></script>
     <!-- Page JS -->
     <script src="{{ asset('dist/js/common-dashboard-free.js') }}"></script>
-    
+    <!-- SheetJS for Excel export -->
+    <script src="https://cdn.sheetjs.com/xlsx-0.19.3/package/dist/xlsx.full.min.js"></script>
+    <!-- jsPDF for PDF export -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.28/jspdf.plugin.autotable.min.js"></script>
   </body>
 </html>

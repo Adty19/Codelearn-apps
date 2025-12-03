@@ -743,120 +743,120 @@
 
               <!-- Nama -->
               <div class="form-group">
-                  <label for="userName" class="form-label">Fullname</label>
-                  <input
-                      type="text"
-                      id="userName"
-                      name="name"
-                      class="form-input"
-                      placeholder="Enter Fullname"
-                      required
-                  />
+                <label for="userName" class="form-label">Fullname</label>
+                <input
+                  type="text"
+                  id="userName"
+                  name="name"
+                  class="form-input"
+                  placeholder="Enter Fullname"
+                  required
+                />
               </div>
 
               <!-- Email -->
               <div class="form-group">
-                  <label for="userEmail" class="form-label">Email Address</label>
-                  <input
-                      type="email"
-                      id="userEmail"
-                      name="email"
-                      class="form-input"
-                      placeholder="ex@email.com"
-                      required
-                  />
+                <label for="userEmail" class="form-label">Email Address</label>
+                <input
+                  type="email"
+                  id="userEmail"
+                  name="email"
+                  class="form-input"
+                  placeholder="ex@email.com"
+                  required
+                />
               </div>
 
               <!-- Role -->
               <div class="form-group">
-                  <label for="userRole" class="form-label">User Roles</label>
-                  <div class="select-container">
-                      <select id="userRole" name="role" class="form-select" required>
-                          <option value="" disabled selected>Select a User Role</option>
-                          <option value="Super-Admin">Super Admin</option>
-                          <option value="Teacher">Teacher</option>
-                          <option value="Teacher-Assistant">Teacher Assistant / TA</option>
-                          <option value="Student">Student</option>
-                      </select>
-                  </div>
+                <label for="userRole" class="form-label">User Roles</label>
+                <div class="select-container">
+                  <select id="userRole" name="role" class="form-select" required>
+                    <option value="" disabled selected>Select a User Role</option>
+                    <option value="Super-Admin">Super Admin</option>
+                    <option value="Teacher">Teacher</option>
+                    <option value="Teacher-Assistant">Teacher Assistant / TA</option>
+                    <option value="Student">Student</option>
+                  </select>
+                </div>
               </div>
 
-              <!-- Plan (NEW FIELD) -->
+              <!-- Plan -->
               <div class="form-group">
-                  <label for="userPlan" class="form-label">Plan</label>
-                  <div class="select-container">
-                      <select id="userPlan" name="plan" class="form-select" required>
-                          <option value="" disabled selected>Select a Plan</option>
-                          <option value="Free">Free</option>
-                          <option value="Premium">Premium</option>
-                          <option value="Super-Premium">Super Premium</option>
-                      </select>
-                  </div>
+                <label for="userPlan" class="form-label">Plan</label>
+                <div class="select-container">
+                  <select id="userPlan" name="plan" class="form-select" required>
+                    <option value="" disabled selected>Select a Users Plan</option>
+                    <option value="Free">Free</option>
+                    <option value="Premium">Premium</option>
+                    <option value="Super-Premium">Super Premium</option>
+                  </select>
+                </div>
               </div>
 
               <!-- Status (NEW FIELD) -->
               <div class="form-group">
-                  <label for="userStatus" class="form-label">Status</label>
-                  <div class="select-container">
-                      <select id="userStatus" name="status" class="form-select" required>
-                          <option value="" disabled selected>Select Status</option>
-                          <option value="Active">Active</option>
-                          <option value="Pending">Pending</option>
-                          <option value="Inactive">Inactive</option>
-                      </select>
-                  </div>
+                <label for="userStatus" class="form-label">Status</label>
+                <div class="select-container">
+                  <select id="userStatus" name="status" class="form-select" required>
+                    <option value="" disabled selected>Select a Users Status</option>
+                    <option value="Active">Active</option>
+                    <option value="Pending">Pending</option>
+                    <option value="Inactive">Inactive</option>
+                  </select>
+                </div>
               </div>
 
               <!-- Password -->
               <div class="form-group">
-                  <label for="userPassword" class="form-label">Password</label>
-                  <div class="password-container">
-                      <input
-                          type="password"
-                          id="userPassword"
-                          name="password"
-                          class="form-input"
-                          placeholder="Enter Password"
-                          required
-                      />
-                      <button type="button" class="password-toggle" id="passwordToggle">
-                          <i class="fas fa-eye"></i>
-                      </button>
-                  </div>
+                <label for="userPassword" class="form-label">Password</label>
+                <div class="password-container">
+                  <input
+                    type="password"
+                    id="userPassword"
+                    name="password"
+                    class="form-input"
+                    placeholder="Enter Password"
+                    required
+                  />
+                  <button type="button" class="password-toggle" id="passwordToggle">
+                    <i class="fas fa-eye"></i>
+                  </button>
+                </div>
               </div>
 
               <!-- Avatar (opsional) -->
               <div class="form-group full-width">
-                  <label class="form-label">Avatar (Optional)</label>
-                  <div class="avatar-preview" id="avatarPreview">
-                      <i class="fas fa-user"></i>
-                  </div>
-                  <input
-                      type="file"
-                      id="userAvatar"
-                      name="avatar"
-                      class="custom-file-input"
-                      accept="image/*"
-                  />
-                  <label for="userAvatar" class="custom-file-label"
-                      >Select Avatar Image</label
-                  >
+                <label class="form-label">Avatar (Optional)</label>
+                <div class="avatar-preview" id="avatarPreview">
+                  <i class="fas fa-user"></i>
+                </div>
+                <input
+                  type="file"
+                  id="userAvatar"
+                  name="avatar"
+                  class="custom-file-input"
+                  accept="image/*"
+                />
+                <label for="userAvatar" class="custom-file-label"
+                  >Select Avatar Image</label
+                >
               </div>
 
               <!-- Created At (hidden) -->
               <input
-                  type="hidden"
-                  name="created_at"
-                  id="userCreatedAt"
-                  class="hidden-input"
+                type="hidden"
+                name="created_at"
+                id="userCreatedAt"
+                class="hidden-input"
               />
 
               <!-- Form Actions -->
               <div class="form-actions">
-                  <button type="reset" class="btn btn-reset">Reset Form</button>
-                  <button type="submit" class="btn btn-submit">Submit</button>
+                <button type="reset" class="btn btn-reset">Reset Form</button>
+                <button type="submit" class="btn btn-submit">Submit</button>
               </div>
-          </form>
+            </form>
           </div>
         </main>
         <!-- / Content -->

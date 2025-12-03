@@ -379,7 +379,7 @@ function umUsersSetupEditModalEvents() {
             }
         };
 
-        // Hapus event listener lama sebelum menambahkan yang baru
+        // Delete old event listeners and add new ones
         if (form) {
             form.removeEventListener("submit", umUsersUpdateUser);
             form.addEventListener("submit", umUsersUpdateUser);
@@ -414,9 +414,9 @@ function umUsersSetupEditModalEvents() {
     // Form submission
     const editForm = document.getElementById("um-users-edit-form");
     if (editForm) {
-        // Hapus event listener lama jika ada
+        // Delete old event listener
         editForm.removeEventListener("submit", umUsersUpdateUser);
-        // Tambah event listener baru
+        // Add new event listener
         editForm.addEventListener("submit", umUsersUpdateUser);
         console.log("Form submit event listener attached");
     } else {
@@ -476,6 +476,8 @@ async function umEditUser(userId) {
             document.getElementById("um-users-edit-user-id").value = user.id;
             document.getElementById("um-users-edit-name").value = user.name;
             document.getElementById("um-users-edit-email").value = user.email;
+            document.getElementById("um-users-edit-plan").value = user.plan;
+            document.getElementById("um-users-edit-status").value = user.status;
 
             // Set avatar preview
             const avatarPreview = document.getElementById(
@@ -487,24 +489,24 @@ async function umEditUser(userId) {
                 avatarPreview.innerHTML = '<i class="fas fa-user"></i>';
             }
 
-            // Setup event listeners (pastikan tidak duplikat)
+            // Setup event listeners
             umUsersSetupEditModalEvents();
 
-            console.log("Edit modal populated successfully");
+            console.log("Edit Modal Populated Successfully");
         } else {
             console.error("Edit failed:", result.message);
             umShowNotification(
                 "error",
-                "Failed to load user data: " + result.message
+                "Failed to Load User Data: " + result.message
             );
             umUsersCloseEditModal();
         }
     } catch (error) {
-        console.error("Edit user error:", error);
-        console.error("Error details:", error.message);
+        console.error("Edit User Error:", error);
+        console.error("Error Details:", error.message);
         umShowNotification(
-            "error",
-            "Failed to load user data: " + error.message
+            "Error",
+            "Failed to Load User Data: " + error.message
         );
         umUsersCloseEditModal();
     }
@@ -528,7 +530,7 @@ async function umUsersUpdateUser(e) {
         return;
     }
 
-    // Cek jika button sudah dalam state loading
+    // Check if button is already in loading state
     if (submitBtn.disabled) {
         console.warn("Button already in loading state, ignoring click");
         return;
@@ -547,7 +549,7 @@ async function umUsersUpdateUser(e) {
             document.getElementById("um-users-edit-form")
         );
 
-        // TAMBAHKAN TIMEZONE CLIENT KE FORM DATA
+        // Add client timezone and time info
         formData.append("client_timezone", umGetClientTimezone());
         formData.append("client_time", umGetCurrentClientTime());
         formData.append("client_datetime", umGetFormattedClientTime());
@@ -1192,4 +1194,730 @@ window.addEventListener("resize", () => {
 document.addEventListener("DOMContentLoaded", () => {
     umFetchUsers();
     window.addEventListener("resize", umRenderTable);
+});
+
+// Function to toggle export dropdown
+function umToggleExportDropdown() {
+    const dropdown = document.getElementById("umExportDropdown");
+    dropdown.classList.toggle("show");
+
+    // Prevent event propagation
+    event.stopPropagation();
+}
+
+// Function to export data (FIXED)
+async function umExportData(type) {
+    console.log(`Exporting as ${type}...`);
+
+    // Hide dropdown
+    const dropdown = document.getElementById("umExportDropdown");
+    dropdown.classList.remove("show");
+
+    // Show loading state
+    umShowExportLoading(type);
+
+    try {
+        // Prepare data based on current filters
+        const exportData = umPrepareExportData();
+
+        switch (type) {
+            case "print":
+                umExportPrint(exportData);
+                break;
+            case "csv":
+                umExportCSV(exportData);
+                break;
+            case "excel":
+                await umExportExcel(exportData);
+                break;
+            case "pdf":
+                await umExportPDF(exportData);
+                break;
+            case "copy":
+                umExportCopy(exportData);
+                break;
+            default:
+                console.error("Unknown export type:", type);
+        }
+
+        // Show success notification
+        umShowNotification(
+            "success",
+            `Data exported successfully as ${type.toUpperCase()}!`
+        );
+    } catch (error) {
+        console.error("Export error:", error);
+        umShowNotification("error", `Failed to export data: ${error.message}`);
+    } finally {
+        umHideExportLoading();
+    }
+}
+
+// Function to prepare export data
+function umPrepareExportData() {
+    const data = umFilteredUsers.map((user) => ({
+        Name: user.name,
+        Email: user.email,
+        Role: user.role,
+        Plan: user.plan || "Free",
+        "Created At": user.created_at,
+        "Updated At": user.updated_at,
+        Status: user.status,
+    }));
+
+    const filters = {
+        Role: document.getElementById("umRoleFilter").value,
+        Plan: document.getElementById("umPlanFilter").value,
+        Status: document.getElementById("umStatusFilter").value,
+        Search: document.getElementById("umSearchInput").value,
+    };
+
+    return {
+        data: data,
+        filters: filters,
+        totalRecords: umFilteredUsers.length,
+        exportDate: new Date().toLocaleString(),
+    };
+}
+
+// Function to export as CSV
+function umExportCSV(exportData) {
+    const { data, filters, totalRecords, exportDate } = exportData;
+
+    // Create CSV header
+    let csvContent = "data:text/csv;charset=utf-8,";
+
+    // Add metadata
+    csvContent += "Users Export\n";
+    csvContent += `Export Date: ${exportDate}\n`;
+    csvContent += `Total Records: ${totalRecords}\n`;
+    csvContent += `Filters - Role: ${filters.Role}, Plan: ${filters.Plan}, Status: ${filters.Status}, Search: ${filters.Search}\n\n`;
+
+    // Add headers
+    const headers = Object.keys(data[0] || {});
+    csvContent += headers.join(",") + "\n";
+
+    // Add data rows
+    data.forEach((user) => {
+        const row = headers.map((header) => {
+            let value = user[header] || "";
+            // Escape quotes and wrap in quotes if contains comma
+            value = String(value).replace(/"/g, '""');
+            if (
+                value.includes(",") ||
+                value.includes('"') ||
+                value.includes("\n")
+            ) {
+                value = `"${value}"`;
+            }
+            return value;
+        });
+        csvContent += row.join(",") + "\n";
+    });
+
+    // Create download link
+    const encodedUri = encodeURI(csvContent);
+    const link = document.createElement("a");
+    link.setAttribute("href", encodedUri);
+    link.setAttribute("download", `users_export_${Date.now()}.csv`);
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+}
+
+// Function to export as Excel (using SheetJS library)
+async function umExportExcel(exportData) {
+    const { data, filters, totalRecords, exportDate } = exportData;
+
+    // Check if SheetJS is loaded
+    if (typeof XLSX === "undefined") {
+        // Load SheetJS library dynamically
+        await umLoadScript(
+            "https://cdn.sheetjs.com/xlsx-0.19.3/package/dist/xlsx.full.min.js"
+        );
+    }
+
+    // Create workbook
+    const wb = XLSX.utils.book_new();
+
+    // Create worksheet from data
+    const ws = XLSX.utils.json_to_sheet(data);
+
+    // Add metadata as first rows
+    const metadata = [
+        ["Users Export"],
+        [`Export Date: ${exportDate}`],
+        [`Total Records: ${totalRecords}`],
+        [
+            `Filters - Role: ${filters.Role}, Plan: ${filters.Plan}, Status: ${filters.Status}, Search: ${filters.Search}`,
+        ],
+        [], // Empty row
+    ];
+
+    XLSX.utils.sheet_add_aoa(ws, metadata, { origin: "A1" });
+
+    // Adjust column widths
+    const wscols = [
+        { wch: 25 }, // Name
+        { wch: 30 }, // Email
+        { wch: 20 }, // Role
+        { wch: 15 }, // Plan
+        { wch: 20 }, // Created At
+        { wch: 20 }, // Updated At
+        { wch: 15 }, // Status
+    ];
+    ws["!cols"] = wscols;
+
+    // Add worksheet to workbook
+    XLSX.utils.book_append_sheet(wb, ws, "Users");
+
+    // Generate and download file
+    XLSX.writeFile(wb, `users_export_${Date.now()}.xlsx`);
+}
+
+// Function to export as PDF (using jsPDF library)
+async function umExportPDF(exportData) {
+    const { data, filters, totalRecords, exportDate } = exportData;
+
+    try {
+        // Check if jsPDF is available
+        if (typeof window.jspdf === "undefined") {
+            // Load jsPDF library dynamically
+            await new Promise((resolve, reject) => {
+                const script = document.createElement("script");
+                script.src =
+                    "https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js";
+                script.onload = () => {
+                    // Load autotable plugin
+                    const script2 = document.createElement("script");
+                    script2.src =
+                        "https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.28/jspdf.plugin.autotable.min.js";
+                    script2.onload = resolve;
+                    script2.onerror = reject;
+                    document.head.appendChild(script2);
+                };
+                script.onerror = reject;
+                document.head.appendChild(script);
+            });
+        }
+
+        // Create PDF document
+        const { jsPDF } = window.jspdf;
+        const doc = new jsPDF("p", "mm", "a4");
+
+        // Add title
+        doc.setFontSize(20);
+        doc.setFont("helvetica", "bold");
+        doc.text("Users Export", 105, 20, { align: "center" });
+
+        // Add metadata
+        doc.setFontSize(10);
+        doc.setFont("helvetica", "normal");
+        doc.text(`Export Date: ${exportDate}`, 14, 35);
+        doc.text(`Total Records: ${totalRecords}`, 14, 42);
+        doc.text(
+            `Filters - Role: ${filters.Role}, Plan: ${filters.Plan}, Status: ${filters.Status}`,
+            14,
+            49
+        );
+
+        let yPosition = 56;
+        if (filters.Search) {
+            doc.text(`Search: ${filters.Search}`, 14, 56);
+            yPosition = 63;
+        }
+
+        // Prepare table data
+        const headers = [
+            [
+                "Name",
+                "Email",
+                "Role",
+                "Plan",
+                "Created At",
+                "Updated At",
+                "Status",
+            ],
+        ];
+        const tableData = data.map((user) => [
+            user.Name,
+            user.Email,
+            user.Role,
+            user.Plan,
+            user["Created At"],
+            user["Updated At"],
+            user.Status,
+        ]);
+
+        // Add table
+        doc.autoTable({
+            head: headers,
+            body: tableData,
+            startY: yPosition,
+            theme: "grid",
+            headStyles: {
+                fillColor: [59, 130, 246],
+                textColor: [255, 255, 255],
+                fontStyle: "bold",
+            },
+            styles: {
+                fontSize: 9,
+                cellPadding: 3,
+            },
+            columnStyles: {
+                0: { cellWidth: 30 },
+                1: { cellWidth: 40 },
+                2: { cellWidth: 25 },
+                3: { cellWidth: 20 },
+                4: { cellWidth: 25 },
+                5: { cellWidth: 25 },
+                6: { cellWidth: 20 },
+            },
+            margin: { top: 10 },
+        });
+
+        // Add page numbers
+        const pageCount = doc.internal.getNumberOfPages();
+        for (let i = 1; i <= pageCount; i++) {
+            doc.setPage(i);
+            doc.setFontSize(8);
+            doc.text(`Page ${i} of ${pageCount}`, 200, 290, { align: "right" });
+        }
+
+        // Save PDF
+        doc.save(`users_export_${Date.now()}.pdf`);
+    } catch (error) {
+        console.error("PDF export error:", error);
+        throw new Error(`PDF export failed: ${error.message}`);
+    }
+}
+
+// Function to export as Print
+function umExportPrint(exportData) {
+    const { data, filters, totalRecords, exportDate } = exportData;
+
+    // Create print window content
+    const printContent = `
+        <!DOCTYPE html>
+        <html>
+        <head>
+            <title>Users Export</title>
+            <style>
+                @media print {
+                    @page { margin: 0.5in; }
+                    body { margin: 0; }
+                }
+                body { 
+                    font-family: Arial, sans-serif; 
+                    margin: 20px; 
+                    color: #333;
+                }
+                .print-header {
+                    text-align: center;
+                    margin-bottom: 30px;
+                    border-bottom: 2px solid #3b82f6;
+                    padding-bottom: 15px;
+                }
+                h1 { 
+                    color: #1f2937; 
+                    margin: 0 0 10px 0;
+                    font-size: 24px;
+                }
+                .metadata { 
+                    margin-bottom: 25px; 
+                    color: #6b7280;
+                    font-size: 14px;
+                    line-height: 1.5;
+                }
+                .metadata p { margin: 5px 0; }
+                table { 
+                    width: 100%; 
+                    border-collapse: collapse; 
+                    margin-top: 20px;
+                    font-size: 12px;
+                }
+                th { 
+                    background-color: #3b82f6; 
+                    color: white; 
+                    padding: 10px 8px; 
+                    text-align: left; 
+                    font-weight: 600;
+                    border: 1px solid #ddd;
+                }
+                td { 
+                    padding: 8px; 
+                    border: 1px solid #ddd; 
+                    vertical-align: top;
+                }
+                tr:nth-child(even) { background-color: #f9fafb; }
+                .print-controls { 
+                    margin-top: 20px; 
+                    text-align: center;
+                    padding-top: 20px;
+                    border-top: 1px solid #e5e7eb;
+                }
+                .print-btn {
+                    background-color: #3b82f6;
+                    color: white;
+                    border: none;
+                    padding: 10px 20px;
+                    border-radius: 6px;
+                    cursor: pointer;
+                    font-size: 14px;
+                    margin: 0 10px;
+                    transition: background-color 0.2s;
+                }
+                .print-btn:hover {
+                    background-color: #2563eb;
+                }
+                .close-btn {
+                    background-color: #6b7280;
+                    color: white;
+                    border: none;
+                    padding: 10px 20px;
+                    border-radius: 6px;
+                    cursor: pointer;
+                    font-size: 14px;
+                    margin: 0 10px;
+                    transition: background-color 0.2s;
+                }
+                .close-btn:hover {
+                    background-color: #4b5563;
+                }
+            </style>
+        </head>
+        <body>
+            <div class="print-header">
+                <h1>Users Export Report</h1>
+            </div>
+            
+            <div class="metadata">
+                <p><strong>Export Date:</strong> ${exportDate}</p>
+                <p><strong>Total Records:</strong> ${totalRecords}</p>
+                <p><strong>Filters Applied:</strong></p>
+                <ul style="margin: 5px 0 0 20px; padding: 0;">
+                    <li><strong>Role:</strong> ${filters.Role}</li>
+                    <li><strong>Plan:</strong> ${filters.Plan}</li>
+                    <li><strong>Status:</strong> ${filters.Status}</li>
+                    ${
+                        filters.Search
+                            ? `<li><strong>Search:</strong> ${filters.Search}</li>`
+                            : ""
+                    }
+                </ul>
+            </div>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Role</th>
+                        <th>Plan</th>
+                        <th>Created At</th>
+                        <th>Updated At</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    ${data
+                        .map(
+                            (user) => `
+                        <tr>
+                            <td>${user.Name}</td>
+                            <td>${user.Email}</td>
+                            <td>${user.Role}</td>
+                            <td>${user.Plan}</td>
+                            <td>${user["Created At"]}</td>
+                            <td>${user["Updated At"]}</td>
+                            <td><span style="color: ${
+                                user.Status === "Active"
+                                    ? "#10b981"
+                                    : user.Status === "Pending"
+                                    ? "#f59e0b"
+                                    : "#ef4444"
+                            }; font-weight: 500;">${user.Status}</span></td>
+                        </tr>
+                    `
+                        )
+                        .join("")}
+                </tbody>
+            </table>
+            
+            <div class="print-controls">
+                <button class="print-btn" onclick="window.print()">Print Report</button>
+                <button class="close-btn" onclick="window.close()">Close Window</button>
+            </div>
+            
+            <script>
+                // Focus pada window baru
+                window.focus();
+                
+                // Optional: Auto print setelah 500ms
+                // setTimeout(() => {
+                //     window.print();
+                // }, 500);
+            </script>
+        </body>
+        </html>
+    `;
+
+    // Open print window (tidak auto print)
+    const printWindow = window.open(
+        "",
+        "_blank",
+        "width=1200,height=800,scrollbars=yes"
+    );
+    printWindow.document.write(printContent);
+    printWindow.document.close();
+
+    // Focus on the new window
+    printWindow.focus();
+}
+
+// Function to export as Copy (to clipboard)
+function umExportCopy(exportData) {
+    const { data } = exportData;
+
+    // Convert data to tab-separated values
+    const headers = Object.keys(data[0] || {});
+    const rows = data.map((user) =>
+        headers.map((header) => user[header] || "").join("\t")
+    );
+
+    const textToCopy = [headers.join("\t"), ...rows].join("\n");
+
+    // Copy to clipboard
+    navigator.clipboard
+        .writeText(textToCopy)
+        .then(() => {
+            umShowNotification("success", "Data copied to clipboard!");
+        })
+        .catch((err) => {
+            console.error("Failed to copy:", err);
+            umShowNotification("error", "Failed to copy to clipboard");
+        });
+}
+
+// Helper function to load scripts dynamically
+function umLoadScript(src) {
+    return new Promise((resolve, reject) => {
+        const script = document.createElement("script");
+        script.src = src;
+        script.onload = resolve;
+        script.onerror = reject;
+        document.head.appendChild(script);
+    });
+}
+
+// Function to show export loading
+function umShowExportLoading(type) {
+    const button = document.getElementById("umExportButton");
+    if (button) {
+        const originalHTML = button.innerHTML;
+        button.innerHTML = `<i class="fas fa-spinner fa-spin"></i> Exporting ${type.toUpperCase()}...`;
+        button.disabled = true;
+        button.dataset.originalHTML = originalHTML;
+    }
+}
+
+// Function to hide export loading
+function umHideExportLoading() {
+    const button = document.getElementById("umExportButton");
+    if (button && button.dataset.originalHTML) {
+        button.innerHTML = button.dataset.originalHTML;
+        button.disabled = false;
+        delete button.dataset.originalHTML;
+    }
+}
+
+// Initialize export event listeners
+function umInitExport() {
+    const dropdown = document.getElementById("umExportDropdown");
+
+    if (dropdown) {
+        // Event delegation untuk dropdown items
+        dropdown.addEventListener("click", function (event) {
+            const dropdownItem = event.target.closest(".um-dropdown-item");
+
+            if (dropdownItem && dropdownItem.dataset.exportType) {
+                const exportType = dropdownItem.dataset.exportType;
+                event.stopPropagation(); // Prevent parent click
+                umExportData(exportType);
+            }
+        });
+    }
+
+    // Close dropdown when clicking outside
+    document.addEventListener("click", function (event) {
+        const dropdown = document.getElementById("umExportDropdown");
+        const exportButton = document.getElementById("umExportButton");
+
+        if (
+            dropdown &&
+            exportButton &&
+            !dropdown.contains(event.target) &&
+            !exportButton.contains(event.target)
+        ) {
+            dropdown.classList.remove("show");
+        }
+    });
+
+    // Close dropdown with Escape key
+    document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape") {
+            const dropdown = document.getElementById("umExportDropdown");
+            if (dropdown) {
+                dropdown.classList.remove("show");
+            }
+        }
+    });
+}
+
+// Call initialization
+document.addEventListener("DOMContentLoaded", umInitExport);
+
+document.addEventListener("DOMContentLoaded", function () {
+    console.log("Loading dashboard statistics...");
+
+    // URL endpoint untuk super admin stats
+    const statsUrl = "/dashboard/super-admin/stats";
+
+    fetch(statsUrl, {
+        headers: {
+            "X-Requested-With": "XMLHttpRequest",
+            Accept: "application/json",
+            "Content-Type": "application/json",
+        },
+        credentials: "same-origin", // Include cookies for auth
+    })
+        .then((response) => {
+            console.log(
+                "Response status:",
+                response.status,
+                response.statusText
+            );
+
+            if (response.status === 401 || response.status === 403) {
+                throw new Error("Authentication required");
+            }
+
+            if (!response.ok) {
+                throw new Error(`HTTP error! status: ${response.status}`);
+            }
+
+            return response.json();
+        })
+        .then((data) => {
+            console.log("Stats data received:", data);
+
+            // Cek jika ada error dari server
+            if (data.error) {
+                console.warn("Server returned error:", data.message);
+                // Use fallback data if available
+                if (data.data) {
+                    updateUI(data.data);
+                } else {
+                    setFallbackData();
+                }
+                return;
+            }
+
+            // Update UI dengan data dari server
+            updateUI(data);
+        })
+        .catch((error) => {
+            console.error("Error fetching dashboard stats:", error);
+            setFallbackData();
+        });
+
+    /**
+     * Update UI dengan data
+     */
+    function updateUI(data) {
+        // Update Sessions
+        document.getElementById("sessions-count").textContent =
+            data.sessions.count;
+        updateGrowthIndicator("sessions-growth", data.sessions.growth);
+        document.getElementById("sessions-epc").textContent = data.sessions.epc;
+
+        // Update Premium Users
+        document.getElementById("premium-users-count").textContent =
+            data.premium_users.count;
+        updateGrowthIndicator(
+            "premium-users-growth",
+            data.premium_users.growth
+        );
+        document.getElementById("premium-users-value").textContent =
+            data.premium_users.related_value;
+
+        // Update Active Users
+        document.getElementById("active-users-count").textContent =
+            data.active_users.count;
+        updateGrowthIndicator("active-users-growth", data.active_users.growth);
+        document.getElementById("active-users-value").textContent =
+            data.active_users.related_value;
+
+        // Update Pending Users
+        document.getElementById("pending-users-count").textContent =
+            data.pending_users.count;
+        updateGrowthIndicator(
+            "pending-users-growth",
+            data.pending_users.growth
+        );
+        document.getElementById("pending-users-value").textContent =
+            data.pending_users.related_value;
+
+        console.log("UI updated successfully");
+    }
+
+    /**
+     * Update growth indicator dengan icon dan warna yang sesuai
+     */
+    function updateGrowthIndicator(elementId, growthValue) {
+        const element = document.getElementById(elementId);
+        if (!element) {
+            console.error("Element not found:", elementId);
+            return;
+        }
+
+        const isPositive = growthValue >= 0;
+        const icon = isPositive ? "arrow-up" : "arrow-down";
+        const colorClass = isPositive ? "text-success" : "text-error";
+
+        // Update class dan konten
+        element.className = `${colorClass} inline-flex items-center gap-1`;
+        element.innerHTML = `
+                  <span class="icon-[tabler--${icon}] size-4"></span>
+                  ${Math.abs(growthValue)}%
+              `;
+    }
+
+    /**
+     * Fallback data jika semua gagal
+     */
+    function setFallbackData() {
+        console.log("Setting fallback data");
+
+        const fallbackData = {
+            sessions: { count: "17,356", growth: 25.6, epc: "308.20" },
+            premium_users: {
+                count: "2,784",
+                growth: -25.6,
+                related_value: "77,359",
+            },
+            active_users: {
+                count: "1,658",
+                growth: 25.6,
+                related_value: "77,359",
+            },
+            pending_users: {
+                count: "8,759",
+                growth: 25.6,
+                related_value: "13.85",
+            },
+        };
+
+        updateUI(fallbackData);
+    }
 });

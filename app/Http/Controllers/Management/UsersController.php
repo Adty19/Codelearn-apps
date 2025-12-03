@@ -67,7 +67,6 @@ class UsersController extends Controller
     }
 
     // Other methods like store, edit, update, delete can be added here
-    // Function CREATE Users - TAMBAHKAN PLAN & STATUS
     public function store(Request $request)
     {
         // Validate incoming request data
@@ -178,6 +177,8 @@ class UsersController extends Controller
                     'id' => $user->id,
                     'name' => $user->name,
                     'email' => $user->email,
+                    'plan' => $user->plan ?? 'Free',
+                    'status' => $user->status ?? 'Active',
                     'avatar' => $user->avatar ? asset('storage/' . $user->avatar) : null,
                 ]
             ]);
@@ -199,6 +200,8 @@ class UsersController extends Controller
             'name' => 'required|string|max:255',
             'email' => 'required|string|email|max:255|unique:users,email,' . $id,
             'password' => ['nullable', 'string', 'min:8', Rules\Password::defaults()],
+            'plan' => 'nullable|string|in:Free,Premium,Super-Premium',
+            'status' => 'nullable|string|in:Active,Pending,Inactive',
             'avatar' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
             'client_timezone' => 'nullable|string|max:100',
             'client_time' => 'nullable|string',
@@ -227,6 +230,8 @@ class UsersController extends Controller
             // Update user data
             $user->name = $validatedData['name'];
             $user->email = $validatedData['email'];
+            $user->plan = $validatedData['plan'] ?? $user->plan;
+            $user->status = $validatedData['status'] ?? $user->status;
             $user->updated_at = $updatedAt;
             
             // Update password only if provided
@@ -255,6 +260,8 @@ class UsersController extends Controller
                     'id' => $user->id,
                     'name' => $user->name,
                     'email' => $user->email,
+                    'plan' => $user->plan ?? 'Free',
+                    'status' => $user->status ?? 'Active',
                     'avatar' => $user->avatar ? asset('storage/' . $user->avatar) : null,
                     'updated_at' => $updatedAt->format('Y-m-d H:i:s'),
                     'updated_at_formatted' => $updatedAt->format('M j, Y g:i A'),
